@@ -93,7 +93,6 @@ const SCREEN_CONFIG: Record<number, ScreenConfig> = {
     pageLabel: 'MENU — 01 / 02',
     title: 'COFFEE',
     hero: { name: 'The Lab Experience', tagline: 'FEATURED · SLOW BREWS, ESPRESSO & MATCHA' },
-    heroPrice: 9.45,
     order: [
       { name: 'Classic', icon: 'cup' },
       { name: 'Speciality Espresso', icon: 'pitcher' },
