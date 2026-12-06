@@ -153,7 +153,7 @@ function withPourOver(items: MenuItem[]): MenuItem[] {
   return result;
 }
 
-const ADD_ONS = ['Go large — $1', 'Add a double shot — $3', 'Alternative milk — $0.50', 'Add foam — $1'];
+const ADD_ONS = ['Go large — $1', 'Add a double shot — $3', 'Alternative milk — $0.50', 'Add foam — $1', 'Add a flavor — $1'];
 const COLD_FOAM = ['Vanilla', 'Banana', 'Strawberry', 'Fall'];
 
 // Presentation-only "signature" badge — not stored in the DB, so the
