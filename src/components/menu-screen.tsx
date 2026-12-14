@@ -158,7 +158,7 @@ function withPourOver(items: MenuItem[]): MenuItem[] {
 // real section in the DB, so it's built here and slotted into screen 1's
 // order (below Speciality Espresso) without touching live data.
 function winterLattesSection(): MenuSection {
-  const base = { screen: 1, section: 'Winter Lattes', sectionOrder: 0, hotPrice: '', coldPrice: '', price: 7.95, imageUrl: null, sortOrder: 0, description: '' };
+  const base = { screen: 1, section: 'Winter Lattes', sectionOrder: 0, hotPrice: '', coldPrice: '', price: 8.45, imageUrl: null, sortOrder: 0, description: '' };
   return {
     name: 'Winter Lattes',
     items: [
