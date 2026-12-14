@@ -96,6 +96,7 @@ const SCREEN_CONFIG: Record<number, ScreenConfig> = {
     order: [
       { name: 'Classic', icon: 'cup' },
       { name: 'Speciality Espresso', icon: 'pitcher' },
+      { name: 'Winter Lattes', icon: 'whisk' },
     ],
   },
   2: {
@@ -151,6 +152,21 @@ function withPourOver(items: MenuItem[]): MenuItem[] {
   const result = items.slice();
   result.splice(aeropressIndex + 1, 0, pourOver);
   return result;
+}
+
+// Draft-only, same approach as withPourOver above: "Winter Lattes" isn't a
+// real section in the DB, so it's built here and slotted into screen 1's
+// order (below Speciality Espresso) without touching live data.
+function winterLattesSection(): MenuSection {
+  const base = { screen: 1, section: 'Winter Lattes', sectionOrder: 0, hotPrice: '', coldPrice: '', price: 7.95, imageUrl: null, sortOrder: 0, description: '' };
+  return {
+    name: 'Winter Lattes',
+    items: [
+      { ...base, id: 'draft-winter-1', name: 'Peppermint White Mocha Latte', hotIced: 'Hot/Iced', hotSize: '12/16 oz', coldSize: '16/20 oz', sortOrder: 0 },
+      { ...base, id: 'draft-winter-2', name: 'Tiramisu Latte', hotIced: 'Hot/Iced', hotSize: '12/16 oz', coldSize: '16/20 oz', sortOrder: 1 },
+      { ...base, id: 'draft-winter-3', name: 'Ube Latte', hotIced: 'Hot', hotSize: '12/16 oz', coldSize: '', sortOrder: 2 },
+    ],
+  };
 }
 
 const ADD_ONS = ['Go large — $1', 'Add a double shot — $3', 'Alternative milk — $0.50', 'Add foam — $1', 'Add a flavor — $1'];
@@ -533,7 +549,11 @@ export default function MenuScreen({ screen }: { screen: 1 | 2 | 3 }) {
   // Sections configured above always render their header — even with zero
   // items (e.g. Viennoiserie/Patisserie kept as empty placeholders) —
   // instead of disappearing when there's no matching data.
-  const rest = config.order.map((o) => ({ section: byName.get(o.name) ?? { name: o.name, items: [] }, icon: o.icon, tagline: o.tagline }));
+  const rest = config.order.map((o) => ({
+    section: o.name === 'Winter Lattes' ? winterLattesSection() : byName.get(o.name) ?? { name: o.name, items: [] },
+    icon: o.icon,
+    tagline: o.tagline,
+  }));
   // Anything the API returns that isn't explicitly placed above still shows,
   // using a generic icon, instead of silently vanishing from the draft.
   const extra = sections
